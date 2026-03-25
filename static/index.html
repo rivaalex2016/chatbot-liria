@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Liria • Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <div class="brand-name">Liria</div>
+          <div class="brand-sub">Asistente corporativo</div>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn btn-primary" type="button">+ Nuevo chat</button>
+
+      <div class="meta">
+        <div class="meta-label">Sesión</div>
+        <div id="sessionIdView" class="meta-value">—</div>
+      </div>
+<div class="sidebar-settings">
+  <button id="settingsBtn" class="settings-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+    <span class="settings-avatar">⚙️</span>
+    <span class="settings-meta">
+      <span class="settings-name">Configuración</span>
+      <span class="settings-sub">Tema y modelo</span>
+    </span>
+    <span class="settings-caret">▾</span>
+  </button>
+
+  <div id="settingsMenu" class="settings-menu" role="menu" hidden>
+    <div class="settings-section">
+  <div class="settings-title">Tema</div>
+
+  <div class="settings-item theme-row" role="menuitem">
+  <span class="theme-label">Modo</span>
+
+  <button id="themeToggle"
+          class="theme-toggle theme-toggle-sm"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Cambiar tema">
+    <span class="theme-knob"></span>
+  </button>
+</div>
+
+
+
+
+    <div class="settings-sep"></div>
+    <div class="settings-section">
+      <div class="settings-title">Modelo</div>
+      <div class="settings-item-wrap">
+        <button id="deepseekBtn" class="settings-item has-sub" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">
+          DeepSeek <span class="sub-caret">▸</span>
+        </button>
+
+        <div id="deepseekMenu" class="settings-submenu" role="menu" hidden>
+          <div class="submenu-title">DeepSeek</div>
+          <button class="settings-subitem" type="button" role="menuitem">deepseek-chat</button>
+          <button class="settings-subitem" type="button" role="menuitem">deepseek-reasoner</button>
+          <button class="settings-subitem" type="button" role="menuitem">deepseek-v3</button>
+        </div>
+      </div>
+
+      <div class="settings-item-wrap">
+        <button id="geminiBtn" class="settings-item has-sub" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">
+          Gemini <span class="sub-caret">▸</span>
+        </button>
+
+        <div id="geminiMenu" class="settings-submenu" role="menu" hidden>
+          <div class="submenu-title">Gemini</div>
+          <button class="settings-subitem" type="button" role="menuitem">gemini-1.5-pro</button>
+          <button class="settings-subitem" type="button" role="menuitem">gemini-1.5-flash</button>
+          <button class="settings-subitem" type="button" role="menuitem">gemini-2.0-flash</button>
+        </div>
+      </div>
+<div class="settings-item-wrap">
+  <button id="chatgptBtn" class="settings-item has-sub" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false">
+    ChatGPT <span class="sub-caret">▸</span>
+  </button>
+
+  <div id="chatgptMenu" class="settings-submenu" role="menu" hidden>
+    <div class="submenu-title">ChatGPT</div>
+    <button class="settings-subitem" type="button" role="menuitem">gpt-4o-mini</button>
+    <button class="settings-subitem" type="button" role="menuitem">gpt-4o</button>
+    <button class="settings-subitem" type="button" role="menuitem">gpt-5.2-thinking</button>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+      <div class="sidebar-footer">
+        <div class="tiny">Local • UI tipo ChatGPT</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Chat nuevo</div>
+        
+        </div>
+
+        <div class="topbar-right">
+        </div>
+      </header>
+      <section id="chat" class="chat" aria-live="polite" aria-label="Conversación"></section>
+ 
+      <footer class="composer">
+        <form id="form" class="composer-form" autocomplete="off">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Escribe o habla con Liria…"
+            aria-label="Escribe tu mensaje"
+          ></textarea>
+          <div class="composer-actions">
+          <div id="actionsDefault" class="actions-default">
+
+            <button id="sendBtn" type="submit" class="btn btn-icon" title="Enviar">
+              <img src="/static/enviar.png" alt="Enviar">
+            </button>
+
+            <button id="voiceWriteBtn" type="button" class="btn btn-icon" title="Dictar">
+              <img src="/static/dictar.png" alt="Dictar">
+            </button>
+
+          </div>
+          <button id="cancelBtn" type="button" class="btn btn-cancel" hidden title="Cancelar respuesta">
+            <img src="/static/Cancelar.png" alt="Cancelar">
+          </button>
+
+        </div>
+
+        </form>
+
+        <div class="hint">Enter para enviar • Shift+Enter para salto de línea</div>
+      </footer>
+    </main>
+
+    <div id="overlay" class="overlay" hidden></div>
+    <div id="statusModal" class="sources-modal" hidden>
+      <div id="statusBackdrop" class="sources-modal-backdrop" aria-hidden="true"></div>
+
+      <div class="sources-modal-card" role="dialog" aria-modal="true" aria-label="Estado">
+        <div class="sources-header">
+          <div class="sources-title">Estado</div>
+          <button id="closeStatusModalBtn" class="btn btn-ghost" type="button" title="Cerrar">✕</button>
+        </div>
+        <div id="statusModalBody" class="sources-body">
+          <div class="sources-empty">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <div id="dictationModal" class="dictation-modal" hidden>
+      <div id="dictationBackdrop" class="dictation-backdrop" aria-hidden="true"></div>
+
+      <div class="dictation-card" role="dialog" aria-modal="true" aria-label="Dictado">
+        <div class="dictation-header">
+          <div class="dictation-title">Dictado</div>
+          <button id="closeDictationBtn" type="button" class="btn btn-ghost" title="Cerrar">✕</button>
+        </div>
+
+        <div class="dictation-visual">
+          <div class="vu-meter" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div id="dictationStatus" class="dictation-status">Escuchando…</div>
+        </div>
+
+        <div class="dictation-body">
+          <div class="meta-label">Texto detectado</div>
+          <div id="dictationText" class="dictation-text">—</div>
+        </div>
+
+        <div class="dictation-actions">
+          <button id="rejectDictationBtn" type="button" class="btn btn-ghost">✕ Rechazar</button>
+          <button id="acceptDictationBtn" type="button" class="btn btn-primary">✓ Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

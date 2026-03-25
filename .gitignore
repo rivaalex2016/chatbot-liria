@@ -1,0 +1,13 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Variables sensibles
+.env
+
+# Archivos generados
+uploads/
