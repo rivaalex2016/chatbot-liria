@@ -127,8 +127,8 @@ def _normalize_model(provider: str, model):
         return DEEPSEEK_MODEL_MAP.get(model, model)
     return model
 
-def ask_llm(messages: list, provider: str = "openai", model: str = None) -> str:
-    provider = (provider or "openai").lower()
+def ask_llm(messages: list, provider: str = "deepseek", model: str = None) -> str:
+    provider = (provider or "deepseek").lower()
 
     if provider == "gemini":
         model = model or "gemini-2.0-flash"
@@ -349,7 +349,7 @@ def build_prompt(question: str, context: str, state: dict, retrieval_question: s
     })
     return messages
 
-def chat(session_id: str, question: str, provider: str = "openai", model: str = None) -> str:
+def chat(session_id: str, question: str, provider: str = "deepseek", model: str = None) -> str:
     history = get_recent_messages(session_id, limit=10)
     state = get_session_state(session_id) or {}
 
